@@ -55,13 +55,22 @@ Adj -> 'good' | 'big' | 'happy' | 'fast'
 
 
 grammar = CFG.fromstring("""
-S   -> NP VP
-NP  -> D N
-VP  -> V | V NP | V Adj
-D   -> 'the' | 'a' | 'that' | 'those'
-N   -> 'girl' | 'dog' | 'house' | 'boy' | 'boys' | 'crackers'
-V   -> 'is' | 'are' | 'run' | 'runs' | 'likes' | 'eats'
-Adj -> 'good' | 'big' | 'happy' | 'fast'
+S       -> NP_Sg VP_Sg | NP_Pl VP_Pl
+
+NP      -> NP_Sg | Np_Pl
+NP_Sg   -> D_Sg N_Sg
+NP_Pl   -> D_Pl N_Pl
+
+VP_Sg   -> V_Sg | V_Sg NP | V_Sg Adj
+VP_Pl   -> V_Pl | V_Pl NP | V_Pl Adj
+
+D_Sg    -> 'the' | 'a' | 'that'
+D_Pl    -> 'the' | 'those'
+N_Sg    -> 'girl' | 'dog' | 'house' | 'boy' | 'cracker' | 'goose'
+N_Pl    -> 'girls' | 'dogs' | 'houses' | 'boys' | 'crackers' | 'geese'
+V_Sg    -> 'is' | 'runs' | 'likes' | 'eats'
+V_Pl    -> 'are' | 'run' | 'like' | 'eat'
+Adj     -> 'good' | 'big' | 'happy' | 'fast'
 
 """)
 
@@ -73,18 +82,18 @@ def check_sentence(sentence_bundle):
     tokens = sentence.lower().replace(".", "").split()
 
     if is_correct:
-        expected = "Accepted"
+        expected = "A"
     else:
-        expected = "Rejected"
+        expected = "-"
 
     parses = list(parser.parse(tokens))
     if parses:
-        actual = "Accepted"
+        actual = "A"
     else:
-        actual = "Rejected"
+        actual = "-"
 
-    print(f"{'':<30}{'Expected':<10}Actual")
-    result = f"{sentence:<30}{expected:<10}{actual}"
+    print(f"{'':<30}{'Exp':<4}Act")
+    result = f"{sentence:<30}{expected:<4}{actual}"
     print(result)
 
     if parses:
@@ -119,6 +128,13 @@ if __name__ == '__main__':
         ("The crackers run.", False),
         ("The house likes the girl.", False),
         ("The house is happy.", False),
+        ("A boys are happy.", False),
+        ("A goose is happy.", True),
+        ("Those geese is happy.", False),
+        ("Those geese are happy.", True),
+        ("The girls is happy.", False),
+        ("The girls are happy.", True),
+
 
     ]
     print("--------------------------------------------------------")
@@ -129,7 +145,7 @@ if __name__ == '__main__':
         results.append(check_sentence(sentence_bundle))
         print("--------------------------------------------------------")
 
-    print(f"{'TEST':<30}{'Expected':<10}Actual")
+    print(f"{'TEST':<30}{'Exp':<4}Act")
     print("\n".join(results))
     print("--------------------------------------------------------")
 
@@ -144,7 +160,7 @@ if __name__ == '__main__':
             results.append(check_sentence((sentence, True)))
             print("--------------------------------------------------------")
 
-        print(f"{'GENERATED':<30}{'Expected':<10}Actual")
+        print(f"{'GENERATED':<30}{'Exp':<4}Act")
         print("\n".join(results))
         print("--------------------------------------------------------")
 
