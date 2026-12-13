@@ -155,7 +155,7 @@ if __name__ == '__main__':
         ("The girls run a girl.", False),
         ("A boy runs that boy.", False),
         ("The girl likes.", False),
-        ("The girl runs a house", False),
+        ("The girl runs a house.", False),
         ("The boy is.", False),
         ("The girl eats happy.", False),
         ("That boy runs fast.", True),
