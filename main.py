@@ -182,7 +182,6 @@ if __name__ == '__main__':
     print("\n".join(results))
     print("--------------------------------------------------------")
 
-
     generate_new = True
     if generate_new:
 
